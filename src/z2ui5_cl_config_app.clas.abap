@@ -136,6 +136,9 @@ CLASS z2ui5_cl_config_app IMPLEMENTATION.
       CATCH cx_root INTO DATA(lx_error).
         " the popup stays open with the input, so the user can correct it or cancel
         ROLLBACK WORK.
+        " set_config( ) has already put the rows it wrote into the cache -
+        " reload it, or a retry would take them for saved and skip them
+        z2ui5_cl_config_service=>load_config_cache( ).
         client->message_box_display( text = |Error saving configuration: { lx_error->get_text( ) }|
                                      type = 'error' ).
     ENDTRY.
@@ -448,7 +451,6 @@ CLASS z2ui5_cl_config_app IMPLEMENTATION.
     " The arguments are appended one by one, not built with VALUE #( ): the
     " 702 downport cannot rewrite a VALUE #( ) in this call.
     DATA lt_arg TYPE string_table.
-    " abap2ui5lint-disable-next-line frontend-action-too-new -- live preview only; below UI5 1.118 the saved theme applies on the next page load
     APPEND `THEMING` TO lt_arg.
     APPEND `setTheme` TO lt_arg.
     APPEND iv_theme TO lt_arg.

@@ -418,13 +418,15 @@ CLASS z2ui5_cl_config_service IMPLEMENTATION.
     MODIFY z2ui5_t_29 FROM TABLE @lt_configs.
 
     " the release each theme is available from - get_theme_list takes every
-    " row up to the running release, so one row per theme is enough
+    " row up to the running release, so one row per theme is enough. Horizon
+    " ships from 1.93 on, its dark and high-contrast variants from 1.100 on
+    " (the OpenUI5 theme library @openui5/themelib_sap_horizon)
     lt_themes = VALUE #(
       ( ui5_version = '1.65'  theme = 'sap_fiori_3' )
-      ( ui5_version = '1.96'  theme = 'sap_horizon' )
-      ( ui5_version = '1.101' theme = 'sap_horizon_dark' )
-      ( ui5_version = '1.101' theme = 'sap_horizon_hcb' )
-      ( ui5_version = '1.101' theme = 'sap_horizon_hcw' ) ).
+      ( ui5_version = '1.93'  theme = 'sap_horizon' )
+      ( ui5_version = '1.100' theme = 'sap_horizon_dark' )
+      ( ui5_version = '1.100' theme = 'sap_horizon_hcb' )
+      ( ui5_version = '1.100' theme = 'sap_horizon_hcw' ) ).
     LOOP AT lt_themes ASSIGNING FIELD-SYMBOL(<ls_theme>).
       <ls_theme>-is_active  = abap_true.
       <ls_theme>-created_by = sy-uname.
