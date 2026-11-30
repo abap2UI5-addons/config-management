@@ -448,7 +448,6 @@ CLASS z2ui5_cl_config_app IMPLEMENTATION.
     " The arguments are appended one by one, not built with VALUE #( ): the
     " 702 downport cannot rewrite a VALUE #( ) in this call.
     DATA lt_arg TYPE string_table.
-    " abap2ui5lint-disable-next-line frontend-action-too-new -- live preview only; below UI5 1.118 the saved theme applies on the next page load
     APPEND `THEMING` TO lt_arg.
     APPEND `setTheme` TO lt_arg.
     APPEND iv_theme TO lt_arg.
