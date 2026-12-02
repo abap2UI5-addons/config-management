@@ -98,8 +98,9 @@ Everything is in `src/`, one package:
 ## Dependencies
 
 - [abap2UI5](https://github.com/abap2UI5/abap2UI5): the framework.
-- [abaplint/deps](https://github.com/abaplint/deps): the SAP standard API
-  stubs for the syntax check.
+- [steampunk-2305-api-intersect-702](https://github.com/abapedia/steampunk-2305-api-intersect-702):
+  the SAP standard API stubs for the syntax check - the APIs that exist both
+  in ABAP Cloud and on 7.02 (the ABAP Cloud config uses the same).
 
 `abaplint.jsonc` gives the abap2UI5 dependency **no version pin**, so abaplint
 clones its `main` branch. The comment in `abaplint.jsonc` says so on purpose:
