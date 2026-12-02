@@ -136,7 +136,7 @@ pinned by commit in the `uses:` lines and moved by `bump-deps`):
 * `ci-702` - on every push to `main` `npm run auto_downport` (against
   `.github/abaplint/abap_702.jsonc`), a force-push of the result to the
   branch `702`, then abaplint on that branch. Never commit to `702` by hand.
-* `deploy-pages` (the site), `bump-deps` (monthly; the template pin moves only
+* `bump-deps` (monthly; the template pin moves only
   with the `DEPS_TOKEN` secret).
 
 The addon builds on no sibling addon, so there is no `.github/deps.json`.
