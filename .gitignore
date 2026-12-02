@@ -1,7 +1,4 @@
 node_modules/
-site/node_modules/
-site/.vitepress/cache/
-site/.vitepress/dist/
 build/
 
 # the linter's README badges: every run rewrites them, CI publishes them to
