@@ -305,7 +305,7 @@ CLASS z2ui5_cl_config_service IMPLEMENTATION.
       IF check_release_up_to( release = ls_row-ui5_version
                               max     = lv_ui5_version ) = abap_true
          AND NOT line_exists( rt_themes[ table_line = ls_row-theme ] ).
-        APPEND CONV string( ls_row-theme ) TO rt_themes.
+        INSERT CONV string( ls_row-theme ) INTO TABLE rt_themes.
       ENDIF.
     ENDLOOP.
 

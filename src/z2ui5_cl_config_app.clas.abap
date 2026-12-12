@@ -451,9 +451,9 @@ CLASS z2ui5_cl_config_app IMPLEMENTATION.
     " The arguments are appended one by one, not built with VALUE #( ): the
     " 702 downport cannot rewrite a VALUE #( ) in this call.
     DATA lt_arg TYPE string_table.
-    APPEND `THEMING` TO lt_arg.
-    APPEND `setTheme` TO lt_arg.
-    APPEND iv_theme TO lt_arg.
+    INSERT `THEMING` INTO TABLE lt_arg.
+    INSERT `setTheme` INTO TABLE lt_arg.
+    INSERT iv_theme INTO TABLE lt_arg.
     client->follow_up_action( val   = client->cs_event-control_global
                               t_arg = lt_arg ).
 
@@ -468,8 +468,8 @@ CLASS z2ui5_cl_config_app IMPLEMENTATION.
     " fires CONFIG_LEAVE right after it has been rendered, and that roundtrip
     " closes the popup and leaves.
     DATA lt_arg TYPE string_table.
-    APPEND `CONFIG_LEAVE` TO lt_arg.
-    APPEND `0` TO lt_arg.
+    INSERT `CONFIG_LEAVE` INTO TABLE lt_arg.
+    INSERT `0` INTO TABLE lt_arg.
     client->follow_up_action( val   = client->cs_event-start_timer
                               t_arg = lt_arg ).
 
