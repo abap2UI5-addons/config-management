@@ -31,5 +31,10 @@
   },
   "engines": {
     "node": ">=22"
+  },
+  "config": {
+    "renameLiterals": {
+      "Z2UI5_CONF": "AUTHORITY-CHECK OBJECT names the authorization object Z2UI5_CONF, which keeps its name in the /Z2UI5/ variant: a SUSO name has at most 10 characters, /Z2UI5/CONF would have 11"
+    }
   }
 }
