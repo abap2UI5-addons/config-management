@@ -31,7 +31,7 @@ CLASS z2ui5_cx_config_error DEFINITION
 
     METHODS constructor
       IMPORTING textid     LIKE if_t100_message=>t100key OPTIONAL
-                !previous  LIKE previous                 OPTIONAL
+                previous  LIKE previous                 OPTIONAL
                 config_key TYPE string                   OPTIONAL
                 user_id    TYPE string                   OPTIONAL.
 
