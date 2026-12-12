@@ -1,9 +1,9 @@
-CLASS z2ui5_cl_config_app DEFINITION
+CLASS /z2ui5/cl_config_app DEFINITION
   PUBLIC FINAL
   CREATE PUBLIC.
 
   PUBLIC SECTION.
-    INTERFACES z2ui5_if_app.
+    INTERFACES /z2ui5/if_app.
 
     TYPES:
       BEGIN OF ty_s_theme,
@@ -12,7 +12,7 @@ CLASS z2ui5_cl_config_app DEFINITION
     TYPES ty_t_themes TYPE STANDARD TABLE OF ty_s_theme WITH EMPTY KEY.
 
     DATA mv_ui5_version TYPE string.
-    DATA client         TYPE REF TO z2ui5_if_client.
+    DATA client         TYPE REF TO /z2ui5/if_client.
     DATA:
       BEGIN OF ms_config,
         theme      TYPE string,
@@ -24,12 +24,12 @@ CLASS z2ui5_cl_config_app DEFINITION
       END OF ms_config.
 
     " deprecated: never filled or shown - kept for compatibility, to be removed
-    DATA mt_all_configs TYPE z2ui5_cl_config_service=>ty_t_config ##NEEDED.
+    DATA mt_all_configs TYPE /z2ui5/cl_config_service=>ty_t_config ##NEEDED.
     " the items of the theme Select - the themes of the running UI5 release
     DATA mt_themes      TYPE ty_t_themes.
 
     CLASS-METHODS factory
-      RETURNING VALUE(result) TYPE REF TO z2ui5_cl_config_app.
+      RETURNING VALUE(result) TYPE REF TO /z2ui5/cl_config_app.
 
     METHODS z2ui5_on_init.
     METHODS z2ui5_on_event.
@@ -67,12 +67,12 @@ CLASS z2ui5_cl_config_app DEFINITION
     METHODS config_save_if_changed
       IMPORTING iv_key   TYPE clike
                 iv_value TYPE string
-      RAISING   z2ui5_cx_config_error.
+      RAISING   /z2ui5/cx_config_error.
 
 ENDCLASS.
 
 
-CLASS z2ui5_cl_config_app IMPLEMENTATION.
+CLASS /z2ui5/cl_config_app IMPLEMENTATION.
   METHOD factory.
     result = NEW #( ).
   ENDMETHOD.
@@ -92,10 +92,10 @@ CLASS z2ui5_cl_config_app IMPLEMENTATION.
 
         " Save debug mode from bound form field - compared as a flag, the
         " stored value may also be 'true' or '1'
-        DATA(lv_debug_saved) = z2ui5_cl_config_service=>get_config( 'DEBUG_MODE' ).
+        DATA(lv_debug_saved) = /z2ui5/cl_config_service=>get_config( 'DEBUG_MODE' ).
         DATA(lv_debug_was_on) = xsdbool( lv_debug_saved = 'X' OR lv_debug_saved = 'true' OR lv_debug_saved = '1' ).
         IF lv_debug_was_on <> ms_config-debug_mode.
-          z2ui5_cl_config_service=>set_config( iv_key   = 'DEBUG_MODE'
+          /z2ui5/cl_config_service=>set_config( iv_key   = 'DEBUG_MODE'
                                                iv_value = COND string( WHEN ms_config-debug_mode = abap_true THEN `X` ) ).
         ENDIF.
 
@@ -111,7 +111,7 @@ CLASS z2ui5_cl_config_app IMPLEMENTATION.
 
         " Save other configurations if user has authority
         DATA lv_is_master TYPE boolean.
-        lv_is_master = z2ui5_cl_config_service=>is_master_user( ).
+        lv_is_master = /z2ui5/cl_config_service=>is_master_user( ).
 
         " Save UI5 source (admin only) - an emptied field is saved too: an
         " empty value lets the exit keep the abap2UI5 default
@@ -128,7 +128,7 @@ CLASS z2ui5_cl_config_app IMPLEMENTATION.
         COMMIT WORK AND WAIT.
 
         " Clear cache to force reload
-        z2ui5_cl_config_service=>load_config_cache( ).
+        /z2ui5/cl_config_service=>load_config_cache( ).
 
         client->message_toast_display( 'Configuration saved successfully' ).
         leave_deferred( ).
@@ -138,7 +138,7 @@ CLASS z2ui5_cl_config_app IMPLEMENTATION.
         ROLLBACK WORK.
         " set_config( ) has already put the rows it wrote into the cache -
         " reload it, or a retry would take them for saved and skip them
-        z2ui5_cl_config_service=>load_config_cache( ).
+        /z2ui5/cl_config_service=>load_config_cache( ).
         client->message_box_display( text = |Error saving configuration: { lx_error->get_text( ) }|
                                      type = 'error' ).
     ENDTRY.
@@ -146,12 +146,12 @@ CLASS z2ui5_cl_config_app IMPLEMENTATION.
 
   METHOD config_save_if_changed.
 
-    DATA(lv_saved) = z2ui5_cl_config_service=>get_config( iv_key ).
+    DATA(lv_saved) = /z2ui5/cl_config_service=>get_config( iv_key ).
     IF lv_saved = iv_value.
       RETURN.
     ENDIF.
 
-    z2ui5_cl_config_service=>set_config( iv_key   = iv_key
+    /z2ui5/cl_config_service=>set_config( iv_key   = iv_key
                                          iv_value = iv_value ).
 
   ENDMETHOD.
@@ -160,7 +160,7 @@ CLASS z2ui5_cl_config_app IMPLEMENTATION.
     DATA lv_is_master TYPE boolean.
 
     " Check if user is master user
-    lv_is_master = z2ui5_cl_config_service=>is_master_user( ).
+    lv_is_master = /z2ui5/cl_config_service=>is_master_user( ).
 
     " ms_config holds the values to show: z2ui5_on_init( ) loaded them, a
     " restored draft brings them back with the input that was not saved, a
@@ -169,7 +169,7 @@ CLASS z2ui5_cl_config_app IMPLEMENTATION.
     " the items of the theme Select
     themes_read( ).
 
-    DATA(popup) = z2ui5_cl_ui5_view_builder=>factory( ).
+    DATA(popup) = /z2ui5/cl_ui5_view_builder=>factory( ).
 
     DATA(dialog) = popup->ele( n = `FragmentDefinition` ns = `core`
         )->a( n = `xmlns`       v = `sap.m`
@@ -294,7 +294,7 @@ CLASS z2ui5_cl_config_app IMPLEMENTATION.
     " the frontend reports its UI5 runtime with every request
     ui5_version_read( ).
 
-    DATA(popup) = z2ui5_cl_ui5_view_builder=>factory( ).
+    DATA(popup) = /z2ui5/cl_ui5_view_builder=>factory( ).
 
     DATA(dialog) = popup->ele( n = `FragmentDefinition` ns = `core`
         )->a( n = `xmlns`       v = `sap.m`
@@ -346,7 +346,7 @@ CLASS z2ui5_cl_config_app IMPLEMENTATION.
     form->tag( `Label`
         )->a( n = `text`  v = `Version` ).
     form->tag( `Text`
-        )->a( n = `text`  v = z2ui5_if_app=>version ).
+        )->a( n = `text`  v = /z2ui5/if_app=>version ).
 
     dialog->ele( `endButton`
         )->tag( `Button`
@@ -357,7 +357,7 @@ CLASS z2ui5_cl_config_app IMPLEMENTATION.
     client->popup_display( popup->stringify( ) ).
   ENDMETHOD.
 
-  METHOD z2ui5_if_app~main.
+  METHOD /z2ui5/if_app~main.
     me->client = client.
 
     IF client->check_on_init( ).
@@ -390,7 +390,7 @@ CLASS z2ui5_cl_config_app IMPLEMENTATION.
 
       WHEN 'CLOSE_CONFIG'.
         " Reset theme to saved value if user cancels without saving
-        DATA(lv_saved_theme) = z2ui5_cl_config_service=>get_current_theme( ).
+        DATA(lv_saved_theme) = /z2ui5/cl_config_service=>get_current_theme( ).
 
         IF ms_config-theme <> lv_saved_theme.
           " Revert to saved theme
@@ -428,7 +428,7 @@ CLASS z2ui5_cl_config_app IMPLEMENTATION.
       ui5_version_read( ).
     ENDIF.
 
-    DATA(lt_theme_names) = z2ui5_cl_config_service=>get_theme_list( mv_ui5_version ).
+    DATA(lt_theme_names) = /z2ui5/cl_config_service=>get_theme_list( mv_ui5_version ).
     mt_themes = VALUE #( FOR lv_theme_name IN lt_theme_names ( theme = lv_theme_name ) ).
 
     " the current theme stays selectable even when the list of the running
@@ -492,7 +492,7 @@ CLASS z2ui5_cl_config_app IMPLEMENTATION.
 
   METHOD view_display_start.
 
-    DATA(view) = z2ui5_cl_ui5_view_builder=>factory(
+    DATA(view) = /z2ui5/cl_ui5_view_builder=>factory(
         )->ele( n = `View` ns = `mvc`
             )->a( n = `xmlns`         v = `sap.m`
             )->a( n = `xmlns:mvc`     v = `sap.ui.core.mvc`
@@ -519,18 +519,18 @@ CLASS z2ui5_cl_config_app IMPLEMENTATION.
     ui5_version_read( ).
 
     " Initialize default configs early
-    z2ui5_cl_config_service=>initialize_default_configs( ).
+    /z2ui5/cl_config_service=>initialize_default_configs( ).
 
     " Load current configurations into ms_config structure
-    ms_config-theme = z2ui5_cl_config_service=>get_current_theme( ).
+    ms_config-theme = /z2ui5/cl_config_service=>get_current_theme( ).
     DATA lv_debug_value TYPE string.
-    lv_debug_value = z2ui5_cl_config_service=>get_config( 'DEBUG_MODE' ).
+    lv_debug_value = /z2ui5/cl_config_service=>get_config( 'DEBUG_MODE' ).
     ms_config-debug_mode = xsdbool( lv_debug_value = 'X' OR lv_debug_value = 'true' OR lv_debug_value = '1' ).
 
     " Load other configuration values
-    ms_config-ui5_src    = z2ui5_cl_config_service=>get_config( 'UI5_SRC' ).
-    ms_config-app_title  = z2ui5_cl_config_service=>get_config( 'APP_TITLE' ).
-    ms_config-styles_css = z2ui5_cl_config_service=>get_config( 'STYLES_CSS' ).
-    ms_config-csp_policy = z2ui5_cl_config_service=>get_config( 'CSP_POLICY' ).
+    ms_config-ui5_src    = /z2ui5/cl_config_service=>get_config( 'UI5_SRC' ).
+    ms_config-app_title  = /z2ui5/cl_config_service=>get_config( 'APP_TITLE' ).
+    ms_config-styles_css = /z2ui5/cl_config_service=>get_config( 'STYLES_CSS' ).
+    ms_config-csp_policy = /z2ui5/cl_config_service=>get_config( 'CSP_POLICY' ).
   ENDMETHOD.
 ENDCLASS.

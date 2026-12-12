@@ -1,9 +1,9 @@
-CLASS z2ui5_cl_config_service DEFINITION
+CLASS /z2ui5/cl_config_service DEFINITION
 PUBLIC FINAL
 CREATE PUBLIC.
 
   PUBLIC SECTION.
-    TYPES ty_config TYPE z2ui5_t_29.
+    TYPES ty_config TYPE /z2ui5/t_29.
     TYPES ty_t_config TYPE STANDARD TABLE OF ty_config WITH DEFAULT KEY.
     TYPES ty_t_themes TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
 
@@ -22,7 +22,7 @@ CREATE PUBLIC.
                 iv_user_id     TYPE clike DEFAULT sy-uname
                 iv_description TYPE clike OPTIONAL
                 iv_type        TYPE clike  DEFAULT 'STRING'
-      RAISING   z2ui5_cx_config_error.
+      RAISING   /z2ui5/cx_config_error.
 
     CLASS-METHODS get_all_configs
       IMPORTING iv_user_id       TYPE syuname DEFAULT sy-uname
@@ -94,17 +94,17 @@ CREATE PUBLIC.
 
     CLASS-METHODS save_config_to_db
       IMPORTING is_config TYPE ty_config
-      RAISING   z2ui5_cx_config_error.
+      RAISING   /z2ui5/cx_config_error.
 ENDCLASS.
 
 
-CLASS z2ui5_cl_config_service IMPLEMENTATION.
+CLASS /z2ui5/cl_config_service IMPLEMENTATION.
   METHOD load_config_cache.
     " the exit reads the configuration for every response: only the rows it
     " can need - the global ones and the current user's - not every user's
     CLEAR gt_config_cache.
     gv_cache_user = sy-uname.
-    SELECT * FROM z2ui5_t_29
+    SELECT * FROM /z2ui5/t_29
       WHERE is_active = 'X'
         AND ( user_id = @gv_cache_user OR user_id = @space )
        INTO CORRESPONDING FIELDS OF TABLE @gt_config_cache.
@@ -133,11 +133,11 @@ CLASS z2ui5_cl_config_service IMPLEMENTATION.
 
     " the full key - at most one row
     DATA lt_config  TYPE ty_t_config.
-    DATA lv_key     TYPE z2ui5_t_29-config_key.
-    DATA lv_user_id TYPE z2ui5_t_29-user_id.
+    DATA lv_key     TYPE /z2ui5/t_29-config_key.
+    DATA lv_user_id TYPE /z2ui5/t_29-user_id.
     lv_key     = iv_key.
     lv_user_id = iv_user_id.
-    SELECT * FROM z2ui5_t_29
+    SELECT * FROM /z2ui5/t_29
       WHERE config_key = @lv_key
         AND user_id    = @lv_user_id
         AND is_active  = 'X'
@@ -193,9 +193,9 @@ CLASS z2ui5_cl_config_service IMPLEMENTATION.
     " is stored once for everybody (no user) and stays locked
     DATA(lv_system_wide) = is_system_wide( iv_key ).
     IF lv_system_wide = abap_true AND is_master_user( ) = ''.
-      z2ui5_cx_config_error=>raise_config_locked( ).
+      /z2ui5/cx_config_error=>raise_config_locked( ).
     ENDIF.
-    DATA lv_user_id TYPE z2ui5_t_29-user_id.
+    DATA lv_user_id TYPE /z2ui5/t_29-user_id.
     IF lv_system_wide = abap_false.
       lv_user_id = iv_user_id.
     ENDIF.
@@ -204,7 +204,7 @@ CLASS z2ui5_cl_config_service IMPLEMENTATION.
     READ TABLE gt_config_cache INTO DATA(ls_existing) WITH KEY config_key = iv_key
                                                                user_id    = ''.
     IF sy-subrc = 0 AND ls_existing-is_locked = 'X' AND is_master_user( ) = ''.
-      z2ui5_cx_config_error=>raise_config_locked( ).
+      /z2ui5/cx_config_error=>raise_config_locked( ).
     ENDIF.
 
     ls_config-config_key   = iv_key.
@@ -242,9 +242,9 @@ CLASS z2ui5_cl_config_service IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD save_config_to_db.
-    MODIFY z2ui5_t_29 FROM @is_config.
+    MODIFY /z2ui5/t_29 FROM @is_config.
     IF sy-subrc <> 0.
-      z2ui5_cx_config_error=>raise_save_failed( ).
+      /z2ui5/cx_config_error=>raise_save_failed( ).
     ENDIF.
   ENDMETHOD.
 
@@ -255,7 +255,7 @@ CLASS z2ui5_cl_config_service IMPLEMENTATION.
 
     " the cache holds the rows of sy-uname only - another user's are read
     IF iv_user_id IS NOT INITIAL AND iv_user_id <> gv_cache_user.
-      SELECT * FROM z2ui5_t_29
+      SELECT * FROM /z2ui5/t_29
         WHERE is_active = 'X'
           AND user_id   = @iv_user_id
         APPENDING CORRESPONDING FIELDS OF TABLE @rt_config.
@@ -298,7 +298,7 @@ CLASS z2ui5_cl_config_service IMPLEMENTATION.
     " every row up to the running release apply - 1.71 gets what 1.65 and
     " 1.69 list, a release newer than the last row gets them all. (An exact
     " match alone would leave out every theme of an older row.)
-    SELECT ui5_version, theme FROM z2ui5_t_30
+    SELECT ui5_version, theme FROM /z2ui5/t_30
       WHERE is_active = 'X'
       INTO TABLE @DATA(lt_rows).
     LOOP AT lt_rows INTO DATA(ls_row).
@@ -388,11 +388,11 @@ CLASS z2ui5_cl_config_service IMPLEMENTATION.
     DATA lv_timestamp TYPE timestampl.
     DATA lv_count     TYPE i.
     DATA lt_configs   TYPE ty_t_config.
-    DATA lt_themes    TYPE STANDARD TABLE OF z2ui5_t_30 WITH EMPTY KEY.
+    DATA lt_themes    TYPE STANDARD TABLE OF /z2ui5/t_30 WITH EMPTY KEY.
 
     " Check if already initialized (unless force refresh)
     IF iv_force_refresh = abap_false.
-      SELECT COUNT(*) FROM z2ui5_t_29 INTO @lv_count.
+      SELECT COUNT(*) FROM /z2ui5/t_29 INTO @lv_count.
       IF lv_count > 0.
         RETURN. " Already initialized
       ENDIF.
@@ -415,7 +415,7 @@ CLASS z2ui5_cl_config_service IMPLEMENTATION.
       <ls_config>-created_at = lv_timestamp.
       <ls_config>-changed_at = lv_timestamp.
     ENDLOOP.
-    MODIFY z2ui5_t_29 FROM TABLE @lt_configs.
+    MODIFY /z2ui5/t_29 FROM TABLE @lt_configs.
 
     " the release each theme is available from - get_theme_list takes every
     " row up to the running release, so one row per theme is enough. Horizon
@@ -434,7 +434,7 @@ CLASS z2ui5_cl_config_service IMPLEMENTATION.
       <ls_theme>-created_at = lv_timestamp.
       <ls_theme>-changed_at = lv_timestamp.
     ENDLOOP.
-    MODIFY z2ui5_t_30 FROM TABLE @lt_themes.
+    MODIFY /z2ui5/t_30 FROM TABLE @lt_themes.
 
     COMMIT WORK AND WAIT.
   ENDMETHOD.
