@@ -3,20 +3,20 @@
  <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
   <asx:values>
    <T100A>
-    <ARBGB>Z2UI5_CONF</ARBGB>
+    <ARBGB>/Z2UI5/CONF</ARBGB>
     <MASTERLANG>E</MASTERLANG>
     <STEXT>abap2UI5 - configuration messages</STEXT>
    </T100A>
    <T100>
     <T100>
      <SPRSL>E</SPRSL>
-     <ARBGB>Z2UI5_CONF</ARBGB>
+     <ARBGB>/Z2UI5/CONF</ARBGB>
      <MSGNR>001</MSGNR>
      <TEXT>Configuration is locked by a master user</TEXT>
     </T100>
     <T100>
      <SPRSL>E</SPRSL>
-     <ARBGB>Z2UI5_CONF</ARBGB>
+     <ARBGB>/Z2UI5/CONF</ARBGB>
      <MSGNR>002</MSGNR>
      <TEXT>Failed to save the configuration to the database</TEXT>
     </T100>

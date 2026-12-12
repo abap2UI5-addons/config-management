@@ -1,4 +1,4 @@
-CLASS z2ui5_cx_config_error DEFINITION
+CLASS /z2ui5/cx_config_error DEFINITION
   PUBLIC
   INHERITING FROM cx_static_check
   CREATE PUBLIC.
@@ -39,10 +39,10 @@ CLASS z2ui5_cx_config_error DEFINITION
                 user_id    TYPE string                   OPTIONAL.
 
     CLASS-METHODS raise_config_locked
-      RAISING z2ui5_cx_config_error.
+      RAISING /z2ui5/cx_config_error.
 
     CLASS-METHODS raise_save_failed
-      RAISING z2ui5_cx_config_error.
+      RAISING /z2ui5/cx_config_error.
 
   PROTECTED SECTION.
 
@@ -50,7 +50,7 @@ CLASS z2ui5_cx_config_error DEFINITION
 ENDCLASS.
 
 
-CLASS z2ui5_cx_config_error IMPLEMENTATION.
+CLASS /z2ui5/cx_config_error IMPLEMENTATION.
   METHOD constructor.
     super->constructor( previous = previous ).
     me->config_key = config_key.
@@ -65,10 +65,10 @@ CLASS z2ui5_cx_config_error IMPLEMENTATION.
     DATA lv_msg TYPE string.
     DATA ls_key TYPE scx_t100key.
     " the where-used list of message 001, and the message class of the key
-    MESSAGE e001(z2ui5_conf) INTO lv_msg.
+    MESSAGE e001(/z2ui5/conf) INTO lv_msg.
     ls_key = config_locked.
     ls_key-msgid = sy-msgid.
-    RAISE EXCEPTION TYPE z2ui5_cx_config_error
+    RAISE EXCEPTION TYPE /z2ui5/cx_config_error
       EXPORTING textid = ls_key.
   ENDMETHOD.
 
@@ -76,10 +76,10 @@ CLASS z2ui5_cx_config_error IMPLEMENTATION.
     DATA lv_msg TYPE string.
     DATA ls_key TYPE scx_t100key.
     " the where-used list of message 002, and the message class of the key
-    MESSAGE e002(z2ui5_conf) INTO lv_msg.
+    MESSAGE e002(/z2ui5/conf) INTO lv_msg.
     ls_key = save_failed.
     ls_key-msgid = sy-msgid.
-    RAISE EXCEPTION TYPE z2ui5_cx_config_error
+    RAISE EXCEPTION TYPE /z2ui5/cx_config_error
       EXPORTING textid = ls_key.
   ENDMETHOD.
 ENDCLASS.
