@@ -6,9 +6,12 @@ CLASS z2ui5_cx_config_error DEFINITION
   PUBLIC SECTION.
     INTERFACES if_t100_message.
 
+    " msgid is left empty: raise_config_locked and raise_save_failed take it
+    " from their MESSAGE statement (sy-msgid), the one reference to the
+    " message class that the rename to /Z2UI5/ rewrites - a literal it keeps
     CONSTANTS:
       BEGIN OF config_locked,
-        msgid TYPE symsgid      VALUE 'Z2UI5_CONF',
+        msgid TYPE symsgid      VALUE '',
         msgno TYPE symsgno      VALUE '001',
         attr1 TYPE scx_attrname VALUE '',
         attr2 TYPE scx_attrname VALUE '',
@@ -18,7 +21,7 @@ CLASS z2ui5_cx_config_error DEFINITION
 
     CONSTANTS:
       BEGIN OF save_failed,
-        msgid TYPE symsgid      VALUE 'Z2UI5_CONF',
+        msgid TYPE symsgid      VALUE '',
         msgno TYPE symsgno      VALUE '002',
         attr1 TYPE scx_attrname VALUE '',
         attr2 TYPE scx_attrname VALUE '',
@@ -60,17 +63,23 @@ CLASS z2ui5_cx_config_error IMPLEMENTATION.
 
   METHOD raise_config_locked.
     DATA lv_msg TYPE string.
-    " static reference for the where-used list of message 001
+    DATA ls_key TYPE scx_t100key.
+    " the where-used list of message 001, and the message class of the key
     MESSAGE e001(z2ui5_conf) INTO lv_msg.
+    ls_key = config_locked.
+    ls_key-msgid = sy-msgid.
     RAISE EXCEPTION TYPE z2ui5_cx_config_error
-      EXPORTING textid = config_locked.
+      EXPORTING textid = ls_key.
   ENDMETHOD.
 
   METHOD raise_save_failed.
     DATA lv_msg TYPE string.
-    " static reference for the where-used list of message 002
+    DATA ls_key TYPE scx_t100key.
+    " the where-used list of message 002, and the message class of the key
     MESSAGE e002(z2ui5_conf) INTO lv_msg.
+    ls_key = save_failed.
+    ls_key-msgid = sy-msgid.
     RAISE EXCEPTION TYPE z2ui5_cx_config_error
-      EXPORTING textid = save_failed.
+      EXPORTING textid = ls_key.
   ENDMETHOD.
 ENDCLASS.

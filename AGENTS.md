@@ -94,6 +94,15 @@ Everything is in `src/`, one package:
   denied. Up to 2026-11 the field itself was `CONFIG_TYP`, outside the
   customer namespace (a customer authorization field starts with Y or Z).
   Field, object and checks change together, never one of them alone.
+- **No literal names the message class.** `z2ui5_cx_config_error` takes
+  the message class of its T100 key from the `MESSAGE e00n(z2ui5_conf)`
+  statement in `raise_config_locked` / `raise_save_failed` (`sy-msgid`);
+  the constants leave `msgid` empty. The rename to `/Z2UI5/` (below)
+  rewrites that statement, never a literal. The two `AUTHORITY-CHECK
+  OBJECT 'Z2UI5_CONF'` literals stay: the authorization object and its
+  field keep their names in the `/Z2UI5/` variant (a SUSO name has at
+  most 10 characters), listed in `config.renameLiterals` of
+  `package.json`.
 
 ## Dependencies
 
@@ -133,6 +142,12 @@ pinned by commit in the `uses:` lines and moved by `bump-deps`):
   `src/` is never rewritten). On `main` the linter's two README badges
   are published to the branch `badges`. There are no ABAP Unit tests and no
   rename script here, so no `unit` and no `rename` job.
+* `build-namespace` - on every push to `main` and after every `ci-702`:
+  the `/Z2UI5/` variants `standard-#z2ui5#` (from `main`), `702-#z2ui5#`
+  (from `702`) and `cloud-#z2ui5#` (from `main`), every `z2ui5_` object
+  renamed to `/z2ui5/` by abap2UI5's shared `rename.mjs` (fetched from
+  abap2UI5's `main`, as this repository has no copy). Never commit to
+  those branches by hand.
 * `ci-702` - on every push to `main` `npm run auto_downport` (against
   `.github/abaplint/abap_702.jsonc`), a force-push of the result to the
   branch `702`, then abaplint on that branch. Never commit to `702` by hand.
