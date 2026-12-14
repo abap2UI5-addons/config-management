@@ -215,12 +215,11 @@ abap2UI5-linter (`abap2ui5lint.jsonc`).
 `z2ui5_` object to `<name>_...` or `/<ns>/...`, at most 10 characters); the
 manual `build-rename` workflow pushes a renamed branch `rename_<name>`, and
 `build-namespace` the `/Z2UI5/` variants. The authorization object
-`Z2UI5_CONF` and its field `Z2UI5_CTYP` are **not renamed and not part of a
-renamed variant**: their names already have the 10 characters a SUSO or AUTH
-name may have. The renamed service checks the unrenamed `Z2UI5_CONF`, shared
-with a `z2ui5_` installation of the same system; on a system without one,
-create the object (`SU21`, fields `ACTVT` and `Z2UI5_CTYP`) and its field
-(`SU20`, `CHAR10`) by hand, or pull this repository unrenamed as well.
+`Z2UI5_CONF` and its field `Z2UI5_CTYP` keep their names in every renamed
+variant - they already have the 10 characters a SUSO or AUTH name may have -
+and are delivered with them. The `/Z2UI5/` variants never stand next to the
+original, so that is all they need; a parallel installation under a name of
+its own shares the authorization object with the original installation.
 
 ## Contributing
 

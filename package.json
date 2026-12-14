@@ -34,12 +34,8 @@
     "node": ">=22"
   },
   "config": {
-    "renameSkip": {
-      "src/z2ui5_conf.suso.xml": "the authorization object Z2UI5_CONF (fields ACTVT, Z2UI5_CTYP) - a SUSO name has at most 10 characters, all of them taken by a 10-character name (/ABCDEFGH/CONF would have 14), and rename.mjs has no pattern for SUSO or AUTH and no name map (abaplint renames both since 2.120.137). Not delivered: a renamed installation checks the unrenamed authorization object, shared with the z2ui5_ installation of the same system; on a system without it, create it (SU21) or pull this repository unrenamed",
-      "src/z2ui5_ctyp.auth.xml": "the authorization field Z2UI5_CTYP of Z2UI5_CONF - an AUTH name has at most 10 characters, all of them taken by a 10-character name (/ABCDEFGH/CTYP would have 14), and rename.mjs has no pattern for SUSO or AUTH and no name map (abaplint renames both since 2.120.137). Not delivered: a renamed installation checks the unrenamed authorization object, shared with the z2ui5_ installation of the same system; on a system without it, create it (SU20) or pull this repository unrenamed"
-    },
     "renameLiterals": {
-      "Z2UI5_CONF": "AUTHORITY-CHECK OBJECT names the authorization object Z2UI5_CONF, which renameSkip keeps unrenamed (a SUSO name has at most 10 characters) - the renamed class checks the unrenamed object"
+      "Z2UI5_CONF": "AUTHORITY-CHECK OBJECT names the authorization object Z2UI5_CONF, which keeps its name in every renamed variant: a SUSO name has at most 10 characters, all taken (/Z2UI5/CONF would have 11), and rename.mjs hands SUSO and AUTH to abaplint not at all. Delivered unrenamed - right for /Z2UI5/, which never stands next to the original; a parallel installation under a name of its own shares the object with the original"
     }
   }
 }

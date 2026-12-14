@@ -172,16 +172,14 @@ arguments it checks the longest name, 10 characters. Not complete -
 `package.json` `config`, printed on every run:
 
 - **The authorization object `Z2UI5_CONF` and its field `Z2UI5_CTYP` are
-  not renamed** (`renameSkip`) and not delivered in a renamed variant. A
-  SUSO or AUTH name has at most 10 characters, and both names already have
-  10: no prefix fits (`/Z2UI5/CONF` has 11, a 10-character name 14). abaplint
-  renames SUSO and AUTH since 2.120.137, but `rename.mjs` has no pattern for
-  them and no map to a shorter name. The renamed class checks the unrenamed
-  object - shared with the `z2ui5_` installation of the same system; a
-  system without it needs the object created by hand (SU20/SU21) or the
-  unrenamed addon pulled. Up to 2026-12 the `/Z2UI5/` variants delivered
-  both objects unrenamed, which in a parallel installation pulls the
-  original installation's objects into the renamed package.
+  not renamed, and delivered with their names.** A SUSO or AUTH name has at
+  most 10 characters, and both names already have 10: no prefix fits
+  (`/Z2UI5/CONF` has 11). abaplint renames SUSO and AUTH since 2.120.137,
+  but `rename.mjs` does not hand those types to it and has no map to a
+  shorter name. For the `/Z2UI5/` variants that is right: they never stand
+  next to the original installation. A parallel installation under a name
+  of its own shares the object with the original - pulling it into a second
+  package is what abapGit reports there.
 - **Two literals stay** (`renameLiterals`): `'Z2UI5_CONF'` in the
   `AUTHORITY-CHECK OBJECT` statements of `z2ui5_cl_config_service`. Any
   other literal naming a `z2ui5_` object fails the check.
