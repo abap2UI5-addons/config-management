@@ -97,12 +97,11 @@ Everything is in `src/`, one package:
 - **No literal names the message class.** `z2ui5_cx_config_error` takes
   the message class of its T100 key from the `MESSAGE e00n(z2ui5_conf)`
   statement in `raise_config_locked` / `raise_save_failed` (`sy-msgid`);
-  the constants leave `msgid` empty. The rename to `/Z2UI5/` (below)
+  the constants leave `msgid` empty. The namespace rename (below)
   rewrites that statement, never a literal. The two `AUTHORITY-CHECK
   OBJECT 'Z2UI5_CONF'` literals stay: the authorization object and its
-  field keep their names in the `/Z2UI5/` variant (a SUSO name has at
-  most 10 characters), listed in `config.renameLiterals` of
-  `package.json`.
+  field are not renamed (a SUSO or AUTH name has at most 10 characters),
+  listed in `config.renameLiterals` of `package.json`.
 
 ## Dependencies
 
@@ -121,6 +120,7 @@ why `ci` also runs weekly, when no pull request is open.
 ```sh
 npm ci
 npm run check   # abaplint Standard (v750), the 7.02 downport and Cloud, then the abap2UI5-linter - 0 issues expected
+npm run rename  # the namespace rename check (below)
 ```
 
 `npm test` is an alias of `npm run check`: the ABAP here is checked, not
@@ -140,14 +140,14 @@ pinned by commit in the `uses:` lines and moved by `bump-deps`):
   of a pull request (`.github/scripts/check-702.sh` downports a scratch copy
   of `src/` in `build/702` and lints it with `.github/abaplint/abap_702.jsonc`;
   `src/` is never rewritten). On `main` the linter's two README badges
-  are published to the branch `badges`. There are no ABAP Unit tests and no
-  rename script here, so no `unit` and no `rename` job.
+  are published to the branch `badges`. There are no ABAP Unit tests, so
+  no `unit` job. `check / rename` is the namespace rename check (below).
 * `build-namespace` - on every push to `main` and after every `ci-702`:
   the `/Z2UI5/` variants `standard-#z2ui5#` (from `main`), `702-#z2ui5#`
   (from `702`) and `cloud-#z2ui5#` (from `main`), every `z2ui5_` object
-  renamed to `/z2ui5/` by abap2UI5's shared `rename.mjs` (fetched from
-  abap2UI5's `main`, as this repository has no copy). Never commit to
-  those branches by hand.
+  renamed to `/z2ui5/` by `.github/scripts/rename.mjs` (below). Never
+  commit to those branches by hand.
+* `build-rename` (manual) - pushes the renamed branch `rename_<name>`.
 * `ci-702` - on every push to `main` `npm run auto_downport` (against
   `.github/abaplint/abap_702.jsonc`), a force-push of the result to the
   branch `702`, then abaplint on that branch. Never commit to `702` by hand.
@@ -159,6 +159,32 @@ The required status checks of the branch protection are `check / abaplint
 (./abaplint.jsonc)`, `check / abaplint (.github/abaplint/abap_cloud.jsonc)`
 and `check / abap2ui5lint` (`check / npm run check:702` is new and not yet
 among them).
+
+## Namespace rename
+
+`npm run rename` (CI: `check / rename`), `build-namespace` and the manual
+`build-rename` workflow are abap2UI5's namespace rename -
+`.github/scripts/rename.mjs`, byte-identical to abap2UI5's
+`.github/shared/rename.mjs` (change it there, never here): every `z2ui5_`
+object becomes `<name>_...` or `/<ns>/...` (at most 10 characters), and so
+does every reference to abap2UI5, which is renamed along. Without
+arguments it checks the longest name, 10 characters. Not complete -
+`package.json` `config`, printed on every run:
+
+- **The authorization object `Z2UI5_CONF` and its field `Z2UI5_CTYP` are
+  not renamed** (`renameSkip`) and not delivered in a renamed variant. A
+  SUSO or AUTH name has at most 10 characters, and both names already have
+  10: no prefix fits (`/Z2UI5/CONF` has 11, a 10-character name 14). abaplint
+  renames SUSO and AUTH since 2.120.137, but `rename.mjs` has no pattern for
+  them and no map to a shorter name. The renamed class checks the unrenamed
+  object - shared with the `z2ui5_` installation of the same system; a
+  system without it needs the object created by hand (SU20/SU21) or the
+  unrenamed addon pulled. Up to 2026-12 the `/Z2UI5/` variants delivered
+  both objects unrenamed, which in a parallel installation pulls the
+  original installation's objects into the renamed package.
+- **Two literals stay** (`renameLiterals`): `'Z2UI5_CONF'` in the
+  `AUTHORITY-CHECK OBJECT` statements of `z2ui5_cl_config_service`. Any
+  other literal naming a `z2ui5_` object fails the check.
 
 ## Conventions
 
