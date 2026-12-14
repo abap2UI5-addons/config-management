@@ -9,11 +9,13 @@ name: ci
 #                 with .github/abaplint/abap_702.jsonc - the 7.02 gate of a
 #                 pull request; ci-702 publishes the branch 702)
 #   abap2ui5lint  the app class and its views (abap2ui5lint.jsonc)
+#   rename        the namespace rename (npm run rename) - without the
+#                 authorization object Z2UI5_CONF and its field Z2UI5_CTYP,
+#                 see AGENTS.md "Namespace rename"
 #
-# The addon has no ABAP Unit tests and no namespace rename script, so no unit
-# and no rename job. It builds on no sibling addon (no .github/deps.json); the
-# configs follow abap2UI5 main, and the weekly run notices an upstream rename
-# while no pull request is open.
+# The addon has no ABAP Unit tests, so no unit job. It builds on no sibling
+# addon (no .github/deps.json); the configs follow abap2UI5 main, and the
+# weekly run notices an upstream rename while no pull request is open.
 
 on:
   push:
@@ -40,4 +42,5 @@ jobs:
     with:
       abaplint: '["./abaplint.jsonc", ".github/abaplint/abap_cloud.jsonc"]'
       npm-scripts: '["check:702"]'
+      rename: true
       canary: ${{ github.event_name == 'schedule' }}

@@ -209,6 +209,18 @@ npm run check
 the 7.02 downport of a scratch copy (`npm run check:702`) and the
 abap2UI5-linter (`abap2ui5lint.jsonc`).
 
+### Namespace rename
+
+`npm run rename` checks abap2UI5's namespace rename of the addon (every
+`z2ui5_` object to `<name>_...` or `/<ns>/...`, at most 10 characters); the
+manual `build-rename` workflow pushes a renamed branch `rename_<name>`, and
+`build-namespace` the `/Z2UI5/` variants. The authorization object
+`Z2UI5_CONF` and its field `Z2UI5_CTYP` keep their names in every renamed
+variant - they already have the 10 characters a SUSO or AUTH name may have -
+and are delivered with them. The `/Z2UI5/` variants never stand next to the
+original, so that is all they need; a parallel installation under a name of
+its own shares the authorization object with the original installation.
+
 ## Contributing
 
 Issues and pull requests are welcome - see [CONTRIBUTING.md](CONTRIBUTING.md).
