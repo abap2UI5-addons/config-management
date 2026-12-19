@@ -96,7 +96,8 @@ CLASS z2ui5_cl_config_app IMPLEMENTATION.
         DATA(lv_debug_was_on) = xsdbool( lv_debug_saved = 'X' OR lv_debug_saved = 'true' OR lv_debug_saved = '1' ).
         IF lv_debug_was_on <> ms_config-debug_mode.
           z2ui5_cl_config_service=>set_config( iv_key   = 'DEBUG_MODE'
-                                               iv_value = COND string( WHEN ms_config-debug_mode = abap_true THEN `X` ) ).
+                                               iv_value = COND string( WHEN ms_config-debug_mode = abap_true THEN `X` )
+                                               iv_type  = 'BOOLEAN' ).
         ENDIF.
 
         " Save application title from bound form field
@@ -374,7 +375,7 @@ CLASS z2ui5_cl_config_app IMPLEMENTATION.
 
   METHOD z2ui5_on_event.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `CLOSE`.
         " the Close of view_display_popup( )

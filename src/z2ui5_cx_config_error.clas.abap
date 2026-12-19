@@ -57,7 +57,6 @@ CLASS z2ui5_cx_config_error IMPLEMENTATION.
     me->user_id    = user_id.
 
     " Set the T100 message key
-    CLEAR me->if_t100_message~t100key.
     if_t100_message~t100key = textid.
   ENDMETHOD.
 
