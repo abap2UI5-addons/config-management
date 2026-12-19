@@ -108,7 +108,8 @@ CLASS /z2ui5/cl_config_app IMPLEMENTATION.
             CLEAR temp1.
           ENDIF.
           /z2ui5/cl_config_service=>set_config( iv_key   = 'DEBUG_MODE'
-                                               iv_value = temp1 ).
+                                               iv_value = temp1
+                                               iv_type  = 'BOOLEAN' ).
         ENDIF.
 
         " Save application title from bound form field
@@ -395,7 +396,7 @@ CLASS /z2ui5/cl_config_app IMPLEMENTATION.
   METHOD z2ui5_on_event.
         DATA lv_saved_theme TYPE string.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `CLOSE`.
         " the Close of view_display_popup( )
