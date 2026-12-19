@@ -374,7 +374,7 @@ CLASS z2ui5_cl_config_app IMPLEMENTATION.
 
   METHOD z2ui5_on_event.
 
-    CASE client->get( )-event.
+    CASE client->get_event( ).
 
       WHEN `CLOSE`.
         " the Close of view_display_popup( )
