@@ -36,6 +36,19 @@ This enhancement significantly improves the flexibility and maintainability
 of abap2UI5 installations by moving configuration from code to database,
 while maintaining full backward compatibility.
 
+## Standalone frontends and launchpad
+
+The exit changes the page that the ABAP HTTP handler serves. A standalone BSP
+index or a launchpad component can start without requesting that page. Its
+theme and bootstrap settings then come from the host. A theme preview can
+therefore disappear on reload even when the configuration table is unchanged.
+
+To diagnose [issue 3](https://github.com/abap2UI5-addons/config-management/issues/3),
+compare a direct handler start with the standalone URL under the same test
+user. Check the stored value after each reload and the origin of the initial
+HTML in the browser network panel. Configure the owning host for settings
+that must apply before the first backend call.
+
 ## Installation
 
 **Requirements**
