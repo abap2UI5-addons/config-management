@@ -1,10 +1,5 @@
 {
-  // Syntax check against the abap2UI5 core, the same rule set as the other
-  // abap2UI5-addons repositories. Without this file abaplint.app falls back to
-  // its full default rule set, which reports style findings the addons do not
-  // follow. The abap2UI5 dependency has no version pin - abaplint clones its
-  // main branch, so the check also tells when an upstream rename breaks this
-  // app.
+  // Use the common abap2UI5 release for syntax checks.
   "global": {
     "files": "/src/**/*.*"
   },
@@ -16,9 +11,7 @@
     },
     {
       "url": "https://github.com/abap2UI5/abap2UI5",
-      // main on purpose (see the comment at the top), declared rather than
-      // left off - abap2UI5 CONVENTIONS §9
-      "branch": "main",
+      "branch": "1.153.0",
       "folder": "/abap2UI5",
       "files": "/src/**/*.*"
     }
